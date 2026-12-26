@@ -52,45 +52,35 @@ export function VereskLanding({ lang }: { lang: Lang }) {
           <AppIcon name="learn" />
           {t.nav.learn}
         </Link>
-        {PHARMA && (
-          <a href={PHARMA} className={`${NAV_LINK} sm:ml-auto`}>
-            <AppIcon name="pharma" />
-            {t.nav.pharma}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:ml-auto">
+          {SAFETY && (
+            <a href={SAFETY} className={NAV_LINK}>
+              <AppIcon name="safety" />
+              {t.nav.safety}
+            </a>
+          )}
+          {COMMERCE && (
+            <a href={COMMERCE} className={NAV_LINK}>
+              <AppIcon name="commerce" />
+              {t.nav.commerce}
+            </a>
+          )}
+          {BOSTAD && (
+            <a href={BOSTAD} className={NAV_LINK}>
+              <AppIcon name="bostad" />
+              {t.nav.bostad}
+            </a>
+          )}
+          {BRF && (
+            <a href={BRF} className={NAV_LINK}>
+              <AppIcon name="brf" />
+              {t.nav.brf}
+            </a>
+          )}
+          <a href="#book-a-demo" className="text-sm text-ui-accent transition-opacity hover:opacity-80">
+            {t.nav.bookDemo}
           </a>
-        )}
-        {SAFETY && (
-          <a href={SAFETY} className={NAV_LINK}>
-            <AppIcon name="safety" />
-            {t.nav.safety}
-          </a>
-        )}
-        {STEERING && (
-          <a href={STEERING} className={NAV_LINK}>
-            <AppIcon name="steering" />
-            {t.nav.steering}
-          </a>
-        )}
-        {COMMERCE && (
-          <a href={COMMERCE} className={NAV_LINK}>
-            <AppIcon name="commerce" />
-            {t.nav.commerce}
-          </a>
-        )}
-        {BOSTAD && (
-          <a href={BOSTAD} className={NAV_LINK}>
-            <AppIcon name="bostad" />
-            {t.nav.bostad}
-          </a>
-        )}
-        {BRF && (
-          <a href={BRF} className={NAV_LINK}>
-            <AppIcon name="brf" />
-            {t.nav.brf}
-          </a>
-        )}
-        <a href="#book-a-demo" className="text-sm text-ui-accent transition-opacity hover:opacity-80">
-          {t.nav.bookDemo}
-        </a>
+        </div>
         <span className="ml-auto flex items-center gap-2 font-mono text-sm sm:ml-0" role="group" aria-label={t.nav.languageLabel}>
           <Link to="/sv" className={lang === 'sv' ? 'text-ui-fg' : NAV_LINK} aria-current={lang === 'sv' ? 'true' : undefined} hrefLang="sv">
             SV
