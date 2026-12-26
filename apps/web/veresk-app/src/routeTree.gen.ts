@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as SvRouteImport } from './routes/sv'
+import { Route as ApiDemoRouteImport } from './routes/api.demo'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnModuleLessonRouteImport } from './routes/learn.$module.$lesson'
 
@@ -30,6 +31,11 @@ const SvRoute = SvRouteImport.update({
   path: '/sv',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiDemoRoute = ApiDemoRouteImport.update({
+  id: '/api/demo',
+  path: '/api/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -45,12 +51,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/learn': typeof LearnRouteWithChildren
   '/sv': typeof SvRoute
+  '/api/demo': typeof ApiDemoRoute
   '/learn/': typeof LearnIndexRoute
   '/learn/$module/$lesson': typeof LearnModuleLessonRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sv': typeof SvRoute
+  '/api/demo': typeof ApiDemoRoute
   '/learn': typeof LearnIndexRoute
   '/learn/$module/$lesson': typeof LearnModuleLessonRoute
 }
@@ -59,21 +67,31 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/learn': typeof LearnRouteWithChildren
   '/sv': typeof SvRoute
+  '/api/demo': typeof ApiDemoRoute
   '/learn/': typeof LearnIndexRoute
   '/learn/$module/$lesson': typeof LearnModuleLessonRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/learn' | '/sv' | '/learn/' | '/learn/$module/$lesson'
+  fullPaths:
+    '/' | '/learn' | '/sv' | '/api/demo' | '/learn/' | '/learn/$module/$lesson'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sv' | '/learn' | '/learn/$module/$lesson'
-  id: '__root__' | '/' | '/learn' | '/sv' | '/learn/' | '/learn/$module/$lesson'
+  to: '/' | '/sv' | '/api/demo' | '/learn' | '/learn/$module/$lesson'
+  id:
+    | '__root__'
+    | '/'
+    | '/learn'
+    | '/sv'
+    | '/api/demo'
+    | '/learn/'
+    | '/learn/$module/$lesson'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LearnRoute: typeof LearnRouteWithChildren
   SvRoute: typeof SvRoute
+  ApiDemoRoute: typeof ApiDemoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -97,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/sv'
       fullPath: '/sv'
       preLoaderRoute: typeof SvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/demo': {
+      id: '/api/demo'
+      path: '/api/demo'
+      fullPath: '/api/demo'
+      preLoaderRoute: typeof ApiDemoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/': {
@@ -132,6 +157,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LearnRoute: LearnRouteWithChildren,
   SvRoute: SvRoute,
+  ApiDemoRoute: ApiDemoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

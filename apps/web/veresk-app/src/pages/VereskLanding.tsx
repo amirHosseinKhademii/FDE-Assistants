@@ -15,6 +15,7 @@ import { AURORA } from '../lib/aurora';
 import { BOSTAD, BRF, COMMERCE, PHARMA, SAFETY, STEERING } from '../lib/links';
 import { COPY, type DemoId, type Lang } from '../lib/i18n';
 import { AppIcon, type AppIconName } from '../components/nav-icons';
+import { BookDemoForm } from '../components/BookDemoForm';
 import { NeuralHub, type HubSpoke } from '../components/NeuralHub';
 
 const NAV_LINK = 'inline-flex items-center gap-1.5 text-sm text-ui-dim transition-colors hover:text-ui-fg';
@@ -87,6 +88,9 @@ export function VereskLanding({ lang }: { lang: Lang }) {
             {t.nav.brf}
           </a>
         )}
+        <a href="#book-a-demo" className="text-sm text-ui-accent transition-opacity hover:opacity-80">
+          {t.nav.bookDemo}
+        </a>
         <span className="ml-auto flex items-center gap-2 font-mono text-sm sm:ml-0" role="group" aria-label={t.nav.languageLabel}>
           <Link to="/sv" className={lang === 'sv' ? 'text-ui-fg' : NAV_LINK} aria-current={lang === 'sv' ? 'true' : undefined} hrefLang="sv">
             SV
@@ -102,50 +106,56 @@ export function VereskLanding({ lang }: { lang: Lang }) {
 
       <main className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6">
         <section className="pt-10 pb-12 sm:pt-16 md:pt-20">
-          <h1
-            className="lift-in title-spectrum max-w-4xl font-mono text-[1.6rem] leading-[1.12] font-semibold tracking-tighter break-words sm:text-4xl md:text-5xl"
-            style={{ animationDelay: '60ms' }}
-          >
-            {t.hero.heading}
-          </h1>
+          <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12">
+            <div>
+              <h1
+                className="lift-in title-spectrum font-mono text-[1.6rem] leading-[1.12] font-semibold tracking-tighter break-words sm:text-3xl md:text-4xl"
+                style={{ animationDelay: '60ms' }}
+              >
+                {t.hero.heading}
+              </h1>
+
+              <p
+                className="lift-in mt-6 max-w-[56ch] leading-relaxed text-ui-dim sm:text-lg md:mt-8 md:text-xl"
+                style={{ animationDelay: '200ms' }}
+              >
+                {t.hero.lead}
+              </p>
+
+              <p
+                className="lift-in mt-4 max-w-[56ch] leading-relaxed text-ui-dim sm:text-lg md:text-xl"
+                style={{ animationDelay: '260ms' }}
+              >
+                {t.hero.messy}
+              </p>
+
+              <p
+                className="lift-in mt-4 max-w-[56ch] leading-relaxed text-ui-dim sm:text-lg md:text-xl"
+                style={{ animationDelay: '320ms' }}
+              >
+                {t.hero.agents}
+              </p>
+
+              <p
+                className="lift-in mt-4 max-w-[56ch] border-l-2 border-ui-accent pl-4 leading-relaxed text-ui-fg sm:text-lg md:text-xl"
+                style={{ animationDelay: '380ms' }}
+              >
+                {t.hero.privacy}
+              </p>
+
+              <p
+                className="lift-in title-spectrum mt-8 max-w-3xl font-mono text-balance text-lg leading-snug font-semibold tracking-tight sm:text-xl md:text-2xl"
+                style={{ animationDelay: '440ms' }}
+              >
+                {t.hero.closer}
+              </p>
+            </div>
+
+            <BookDemoForm copy={t.demoForm} />
+          </div>
 
           <p
-            className="lift-in mt-6 max-w-[56ch] leading-relaxed text-ui-dim sm:text-lg md:mt-8 md:text-xl"
-            style={{ animationDelay: '200ms' }}
-          >
-            {t.hero.lead}
-          </p>
-
-          <p
-            className="lift-in mt-4 max-w-[56ch] leading-relaxed text-ui-dim sm:text-lg md:text-xl"
-            style={{ animationDelay: '260ms' }}
-          >
-            {t.hero.messy}
-          </p>
-
-          <p
-            className="lift-in mt-4 max-w-[56ch] leading-relaxed text-ui-dim sm:text-lg md:text-xl"
-            style={{ animationDelay: '320ms' }}
-          >
-            {t.hero.agents}
-          </p>
-
-          <p
-            className="lift-in mt-4 max-w-[56ch] border-l-2 border-ui-accent pl-4 leading-relaxed text-ui-fg sm:text-lg md:text-xl"
-            style={{ animationDelay: '380ms' }}
-          >
-            {t.hero.privacy}
-          </p>
-
-          <p
-            className="lift-in title-spectrum mt-10 max-w-3xl font-mono text-balance text-lg leading-snug font-semibold tracking-tight sm:text-xl md:text-2xl"
-            style={{ animationDelay: '440ms' }}
-          >
-            {t.hero.closer}
-          </p>
-
-          <p
-            className="lift-in mt-10 font-mono text-sm text-ui-faint"
+            className="lift-in mt-12 font-mono text-sm text-ui-faint"
             style={{ animationDelay: '500ms' }}
           >
             {t.hero.demosIntro}

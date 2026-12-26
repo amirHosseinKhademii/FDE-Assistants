@@ -26,6 +26,38 @@ export interface StepCopy {
   body: string;
 }
 
+export interface DemoFormCopy {
+  navLink: string;
+  heading: string;
+  emailIntroPrefix: string;
+  emailIntroSuffix: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  companyLabel: string;
+  companyPlaceholder: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  messageHint: string;
+  submit: string;
+  submitting: string;
+  sentPrefix: string;
+  sentSuffix: string;
+  sentFollowUp: string;
+  sendAnother: string;
+  errorFallback: string;
+  notConfigured: string;
+  openDraft: string;
+  copyEmail: string;
+  copied: string;
+  mailSubjectPrefix: string;
+  mailName: string;
+  mailEmail: string;
+  mailCompany: string;
+  mailMessageHeading: string;
+}
+
 export interface Copy {
   /** The page title. Only the Swedish route sets it, the English route keeps its own. */
   title: string;
@@ -38,8 +70,10 @@ export interface Copy {
     commerce: string;
     bostad: string;
     brf: string;
+    bookDemo: string;
     languageLabel: string;
   };
+  demoForm: DemoFormCopy;
   hero: {
     heading: string;
     lead: string;
@@ -83,7 +117,40 @@ export const COPY: Record<Lang, Copy> = {
       commerce: 'Commerce',
       bostad: 'Bostad',
       brf: 'BRF',
+      bookDemo: 'Book a demo',
       languageLabel: 'Language',
+    },
+    demoForm: {
+      navLink: 'Book a demo',
+      heading: "Let's make your demo relevant to you.",
+      emailIntroPrefix: 'Send a note to ',
+      emailIntroSuffix: ' and we’ll set up a walkthrough.',
+      nameLabel: 'Name',
+      namePlaceholder: 'Your full name',
+      emailLabel: 'Work email',
+      emailPlaceholder: 'you@company.com',
+      companyLabel: 'Company',
+      companyPlaceholder: 'Your company name',
+      messageLabel: 'What would you like to explore?',
+      messagePlaceholder:
+        "Tell us a little about your business challenge, a workflow you'd like to improve, or what you'd like to achieve with AI.",
+      messageHint: "Just a few sentences are enough. We'll take it from there.",
+      submit: 'Book a demo',
+      submitting: 'Sending…',
+      sentPrefix: 'Thanks — your request has been sent to ',
+      sentSuffix: '.',
+      sentFollowUp: "We'll follow up with you at your work email shortly.",
+      sendAnother: 'Send another request',
+      errorFallback: 'Could not send automatically right now.',
+      notConfigured: 'Automatic sending is not configured yet — send it directly via email instead.',
+      openDraft: 'Open email draft',
+      copyEmail: 'Copy email',
+      copied: 'Copied',
+      mailSubjectPrefix: 'Demo request',
+      mailName: 'Name',
+      mailEmail: 'Work email',
+      mailCompany: 'Company',
+      mailMessageHeading: 'What would you like to explore:',
     },
     hero: {
       heading: 'Veresk builds private AI agent colleagues for businesses.',
@@ -193,7 +260,40 @@ export const COPY: Record<Lang, Copy> = {
       commerce: 'Commerce',
       bostad: 'Bostad',
       brf: 'BRF',
+      bookDemo: 'Boka demo',
       languageLabel: 'Språk',
+    },
+    demoForm: {
+      navLink: 'Boka demo',
+      heading: 'Låt oss göra demon relevant för er.',
+      emailIntroPrefix: 'Skicka ett meddelande till ',
+      emailIntroSuffix: ' så bokar vi en genomgång.',
+      nameLabel: 'Namn',
+      namePlaceholder: 'Ditt fullständiga namn',
+      emailLabel: 'Arbetsmejl',
+      emailPlaceholder: 'du@foretag.se',
+      companyLabel: 'Företag',
+      companyPlaceholder: 'Ditt företagsnamn',
+      messageLabel: 'Vad vill ni utforska?',
+      messagePlaceholder:
+        'Berätta kort om en affärsutmaning, ett arbetsflöde ni vill förbättra eller vad ni vill uppnå med AI.',
+      messageHint: 'Några meningar räcker. Vi tar det vidare därifrån.',
+      submit: 'Boka demo',
+      submitting: 'Skickar…',
+      sentPrefix: 'Tack — din förfrågan har skickats till ',
+      sentSuffix: '.',
+      sentFollowUp: 'Vi återkommer till din arbetsmejl inom kort.',
+      sendAnother: 'Skicka en ny förfrågan',
+      errorFallback: 'Kunde inte skicka automatiskt just nu.',
+      notConfigured: 'Automatisk utskickning är inte konfigurerad ännu — skicka direkt via mejl i stället.',
+      openDraft: 'Öppna mejlutkast',
+      copyEmail: 'Kopiera mejl',
+      copied: 'Kopierat',
+      mailSubjectPrefix: 'Demoförfrågan',
+      mailName: 'Namn',
+      mailEmail: 'Arbetsmejl',
+      mailCompany: 'Företag',
+      mailMessageHeading: 'Vad vill ni utforska:',
     },
     hero: {
       heading: 'Veresk bygger privata AI-agentkollegor för företag.',
